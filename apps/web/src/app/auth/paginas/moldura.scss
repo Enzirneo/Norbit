@@ -60,20 +60,21 @@
 .titulo {
   margin: 0;
   margin-block-start: calc(var(--space-unit) * 2);
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-family: var(--fonte-display);
+  font-size: var(--texto-3xl);
+  font-weight: 500;
   letter-spacing: -0.015em;
 }
 
 .subtitulo {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.9375rem;
+  font-size: var(--texto-md);
 }
 
 .rodape {
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: var(--texto-base);
   text-align: center;
 }
 

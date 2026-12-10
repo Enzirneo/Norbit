@@ -48,7 +48,7 @@ $trilhas: 3;
 .nome-do-dia {
   padding: calc(var(--space-unit) * 2) calc(var(--space-unit) * 2);
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: var(--texto-xs);
   font-weight: 500;
   letter-spacing: 0.04em;
   text-align: center;
@@ -141,7 +141,7 @@ $trilhas: 3;
   height: calc(var(--space-unit) * 6);
   border-radius: var(--raio-pilula);
   color: var(--text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--texto-sm);
   font-variant-numeric: tabular-nums;
 }
 
@@ -179,7 +179,7 @@ $trilhas: 3;
   background: color-mix(in oklab, var(--c) 20%, var(--surface-sunken));
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--texto-sm);
   text-align: start;
   cursor: pointer;
 
@@ -197,7 +197,7 @@ $trilhas: 3;
 .barra-hora {
   color: color-mix(in oklab, var(--c) 55%, var(--text-primary));
   font-family: var(--fonte-mono);
-  font-size: 0.75rem;
+  font-size: var(--texto-xs);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -213,7 +213,7 @@ $trilhas: 3;
   grid-row: #{$trilhas + 2};
   padding: 0 calc(var(--space-unit) * 2) calc(var(--space-unit) * 1);
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: var(--texto-xs);
 }
 
 /* No celular a grade de mês não cabe com faixas legíveis. Ela continua

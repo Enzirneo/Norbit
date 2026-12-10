@@ -7,7 +7,7 @@
   border-radius: var(--raio-p);
   background: color-mix(in oklab, var(--tom) 12%, transparent);
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: var(--texto-base);
 }
 
 :host(.aviso--sucesso) {

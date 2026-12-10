@@ -8,6 +8,29 @@
  * pessoa entram na Fase 4. Ver docs/04-design-system.md.
  */
 
+/* Fontes servidas pelo próprio app (apps/web/public/fonts): nada de CDN, o
+ * primeiro quadro não depende de rede externa e a privacidade fica intacta.
+ * `swap` mostra a fonte do sistema até o arquivo chegar; a família leva o nome
+ * "Variable" para não colidir com uma Inter instalada na máquina. Só o subconjunto
+ * latino: cobre o português inteiro. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+/* Fraunces: a display, só em títulos grandes e estados vazios. O eixo `opsz`
+ * ajusta o desenho ao tamanho: contraste fino nos títulos grandes. */
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/fraunces-latin-opsz-normal.woff2') format('woff2-variations');
+}
+
 :root {
   color-scheme: dark;
 }
@@ -28,7 +51,7 @@ body {
   /* Fundo explícito: sem ele, o tema escuro pisca branco no primeiro paint. */
   background-color: var(--surface-base);
   color: var(--text-primary);
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--fonte-ui);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -64,7 +87,7 @@ time,
   font: inherit;
   /* 16px, e não 15: abaixo disso o iPhone dá zoom na tela ao focar o campo, e o
      app vai para o iPhone. */
-  font-size: 1rem;
+  font-size: var(--texto-lg);
   transition:
     border-color var(--duration-quick) var(--ease-settle),
     background-color var(--duration-quick) var(--ease-settle);

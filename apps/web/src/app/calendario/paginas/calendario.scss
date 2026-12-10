@@ -32,7 +32,7 @@
   /* Largura mínima para o título não empurrar as setas ao trocar de mês —
      "Maio de 2026" e "Setembro de 2026" têm larguras bem diferentes. */
   min-width: 11rem;
-  font-size: 1.125rem;
+  font-size: var(--texto-xl);
   font-weight: 600;
   letter-spacing: -0.01em;
   text-align: center;
@@ -46,7 +46,7 @@
 
 .handle {
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: var(--texto-base);
 }
 
 .corpo {
@@ -69,7 +69,7 @@
 .lateral-titulo {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: var(--texto-xs);
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -103,7 +103,7 @@
   gap: calc(var(--space-unit) * 2);
   padding: calc(var(--space-unit) * 1.5) calc(var(--space-unit) * 2);
   border-radius: var(--raio-p);
-  font-size: 0.875rem;
+  font-size: var(--texto-base);
   cursor: pointer;
 
   &:hover {
@@ -132,13 +132,13 @@
 
 .agenda-marca {
   color: var(--text-muted);
-  font-size: 0.6875rem;
+  font-size: var(--texto-2xs);
 }
 
 .lateral-vazio {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: var(--texto-xs);
   line-height: 1.5;
 }
 
@@ -189,7 +189,7 @@
   padding: calc(var(--space-unit) * 1.5) calc(var(--space-unit) * 2);
   border-radius: var(--raio-p);
   color: var(--text-muted);
-  font-size: 0.8125rem;
+  font-size: var(--texto-sm);
   text-decoration: none;
 
   &:hover {
@@ -255,7 +255,7 @@
 
   .titulo {
     min-width: 0;
-    font-size: 1rem;
+    font-size: var(--texto-lg);
   }
 
   .visoes {

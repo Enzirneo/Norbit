@@ -1,5 +1,5 @@
 /* ARQUIVO GERADO — NÃO EDITE À MÃO.
-   Fonte: libs/design-tokens/src/lib/{primitives,semanticos,forma}.ts
+   Fonte: libs/design-tokens/src/lib/{primitives,semanticos,forma,tipografia}.ts
    Regerar: npm run tokens:build */
 
 /* Camada 1 — primitivos. Nenhum componente deve usá-los direto. */
@@ -97,4 +97,22 @@
     ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   --alvo-toque: 2rem;
   --alvo-toque-grosso: 2.75rem;
+}
+
+/* Tipografia — a escala de tamanhos (`--texto-*`) e as duas famílias. Ver
+   libs/design-tokens/src/lib/tipografia.ts. */
+:root {
+  --texto-2xs: 0.6875rem;
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.8125rem;
+  --texto-base: 0.875rem;
+  --texto-md: 0.9375rem;
+  --texto-lg: 1rem;
+  --texto-xl: 1.125rem;
+  --texto-2xl: 1.25rem;
+  --texto-3xl: 1.5rem;
+  --texto-4xl: 2.75rem;
+  --fonte-ui: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+  --fonte-display:
+    'Fraunces Variable', Fraunces, Georgia, 'Times New Roman', serif;
 }

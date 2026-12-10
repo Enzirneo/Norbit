@@ -9,20 +9,20 @@
   border-radius: var(--raio-pilula);
   background: color-mix(in oklab, var(--accent) 22%, transparent);
   color: var(--text-primary);
-  font-size: 0.75rem;
+  font-size: var(--texto-xs);
   font-weight: 600;
 }
 
 :host(.avatar--p) {
   --lado: calc(var(--space-unit) * 6);
 
-  font-size: 0.6875rem;
+  font-size: var(--texto-2xs);
 }
 
 :host(.avatar--g) {
   --lado: calc(var(--space-unit) * 14);
 
-  font-size: 1.25rem;
+  font-size: var(--texto-2xl);
 }
 
 /* Com cor de perfil: o fundo é a cor da pessoa, e o texto vem pronto de

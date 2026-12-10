@@ -9,7 +9,7 @@
   display: flex;
   flex-direction: column;
   gap: calc(var(--space-unit) * 1);
-  font-size: 0.875rem;
+  font-size: var(--texto-base);
 
   input {
     accent-color: var(--accent);
@@ -19,5 +19,5 @@
 .cor-de-perfil-nota {
   flex-basis: 100%;
   color: var(--text-muted);
-  font-size: 0.8125rem;
+  font-size: var(--texto-sm);
 }

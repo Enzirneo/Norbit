@@ -25,7 +25,7 @@
   background: color-mix(in oklab, var(--tom) 14%, var(--surface-raised));
   box-shadow: var(--sombra-2);
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: var(--texto-base);
   pointer-events: auto;
   animation: entrar var(--duration-quick) var(--ease-settle);
 }
@@ -50,7 +50,7 @@
   background: none;
   color: var(--text-secondary);
   font: inherit;
-  font-size: 1.125rem;
+  font-size: var(--texto-xl);
   line-height: 1;
   cursor: pointer;
 

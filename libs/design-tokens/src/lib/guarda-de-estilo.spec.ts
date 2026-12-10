@@ -163,3 +163,56 @@ describe('deveVerificar', () => {
     expect(deveVerificar('apps\\web\\src\\app\\ui\\botao.scss')).toBe(true);
   });
 });
+
+describe('acharViolacoes — tamanho de fonte literal', () => {
+  it.each(['0.8125rem', '13px', '1.5em', '.75rem'])(
+    'acusa `font-size: %s`',
+    (medida) => {
+      const achadas = achar(`.a { font-size: ${medida}; }`);
+
+      expect(achadas).toHaveLength(1);
+      expect(achadas[0].regra).toBe('tamanho-de-fonte-literal');
+    },
+  );
+
+  it.each([
+    'var(--texto-sm)',
+    'calc(var(--texto-sm) * 1.2)',
+    'inherit',
+    '100%',
+    'clamp(var(--texto-xl), 4vw, var(--texto-4xl))',
+  ])('aceita `font-size: %s`', (valor) => {
+    expect(achar(`.a { font-size: ${valor}; }`)).toEqual([]);
+  });
+
+  it('acusa o tamanho dentro de um `font` abreviado', () => {
+    expect(achar('.a { font: 600 13px Inter; }')).toHaveLength(1);
+  });
+
+  it('acusa um `font-size` em estilo inline de template', () => {
+    const achadas = achar(
+      '<p style="font-size: 12px">oi</p>',
+      'apps/web/src/app/x/x.html',
+    );
+
+    expect(achadas).toHaveLength(1);
+  });
+
+  it('o marcador `estilo-literal` libera só aquela linha', () => {
+    const achadas = achar(
+      [
+        '/* estilo-literal: o diálogo não herda */',
+        '.a { font-size: 13px; }',
+        '.b { font-size: 13px; }',
+      ].join('\n'),
+    );
+
+    expect(achadas.map((v) => v.linha)).toEqual([3]);
+  });
+
+  it('ignora `line-height` e `letter-spacing`', () => {
+    expect(
+      achar('.a { line-height: 1.5rem; letter-spacing: 0.05em; }'),
+    ).toEqual([]);
+  });
+});

@@ -19,7 +19,8 @@
 }
 
 .nome {
-  font-size: 1.25rem;
+  font-family: var(--fonte-display);
+  font-size: var(--texto-2xl);
   font-weight: 600;
   letter-spacing: -0.01em;
 }

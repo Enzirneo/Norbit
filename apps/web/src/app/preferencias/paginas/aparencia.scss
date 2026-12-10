@@ -2,7 +2,7 @@
   display: flex;
   align-items: start;
   gap: calc(var(--space-unit) * 2);
-  font-size: 0.9375rem;
+  font-size: var(--texto-md);
   cursor: pointer;
 
   input {
@@ -14,6 +14,6 @@
   display: block;
   margin-block-start: calc(var(--space-unit) * 1);
   color: var(--text-muted);
-  font-size: 0.8125rem;
+  font-size: var(--texto-sm);
   line-height: 1.5;
 }
