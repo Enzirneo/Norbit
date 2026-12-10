@@ -2,7 +2,6 @@ import { defineConfig, devices } from '@playwright/test';
 import { nxE2EPreset } from '@nx/playwright/preset';
 import { getReadyUrl, workspaceRoot } from '@nx/devkit';
 
-const isCI = !!process.env['CI'];
 // For CI, you may want to set BASE_URL to the deployed application.
 // getReadyUrl moves the address to the port the dev server task reported.
 const baseURL = process.env['BASE_URL'] || getReadyUrl('http://localhost:4200');
@@ -55,10 +54,10 @@ export default defineConfig({
   /*
    * Dois servidores: a aplicação não tem o que mostrar sem a API.
    *
-   * O `serve-static` do CI não tem o proxy de desenvolvimento que redireciona
-   * `/api` para a porta 3000, então o `BASE_URL` do navegador e o da API
-   * precisam combinar — por isso a API sobe de verdade nos dois ambientes, e
-   * não só localmente.
+   * A web sobe com `web:serve` também no CI, e não com `serve-static`: só o
+   * servidor de desenvolvimento tem o proxy que redireciona `/api` para a
+   * porta 3000. O `serve-static` devolve o `index.html` para qualquer rota, e
+   * então todo teste que faz login estoura por tempo, sem dizer o motivo.
    *
    * `reuseExistingServer` aproveita os servidores que já estiverem de pé na
    * máquina de quem desenvolve, em vez de brigar pela porta.
@@ -76,7 +75,7 @@ export default defineConfig({
       env: { LIMITE_DE_FREQUENCIA: 'desligado' },
     },
     {
-      command: isCI ? 'npx nx run web:serve-static' : 'npx nx run web:serve',
+      command: 'npx nx run web:serve',
       url: getReadyUrl('http://localhost:4200'),
       reuseExistingServer: true,
       cwd: workspaceRoot,
