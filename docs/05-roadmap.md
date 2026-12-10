@@ -50,7 +50,8 @@ mostra as tabelas, e um PR de teste para `dev` roda o CI até o verde. ✅
    são status checks obrigatórios em `main` e `dev`. O `e2e` ficou **de fora** de
    propósito — ele só roda quando a base do PR é `main` e até agora sempre apareceu
    como `skipping`, então exigi-lo travaria o próximo PR de release sem nenhuma prova
-   de que passa. Entra depois que rodar verde uma vez.
+   de que passa. Entra depois que rodar verde uma vez — o que passou a ser possível em [26](26-e2e-no-ci.md): o
+   comando do CI estava quebrado por dois defeitos, e agora fecha 196/196 localmente.
 2. ~~**A lib `@norbit/db` entra na Fase 1.**~~ ✅ Feito: o gerador agora escreve em
    `libs/db/src/generated/`, a lib reexporta o client, e o `PrismaService` está ligado
    ao `AppModule`. Só a tag `scope:api` alcança `scope:db` — verificado com imports

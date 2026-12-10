@@ -31,6 +31,7 @@ completo do projeto, decidido antes da primeira linha de código de produto.
 | [22 — Trocar o e-mail](22-troca-de-email.md)            | Dois passos, link ao endereço novo, resposta uniforme, sessões derrubadas   |
 | [23 — Arrastar eventos](23-arrastar-eventos.md)         | Mover e redimensionar na grade, deslocamento em tempo decorrido, só esta    |
 | [24 — A lua](24-lua.md)                                 | Fase pelo mês sinódico, orientação por hemisfério, desenho em SVG           |
+| [26 — O e2e no CI](26-e2e-no-ci.md)                     | Dois defeitos no `nx e2e` do CI: paralelismo e proxy de `/api`              |
 
 ## Estado atual
 
