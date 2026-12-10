@@ -19,13 +19,13 @@
 }
 
 .nome {
-  font-size: 0.8125rem;
+  font-size: var(--texto-sm);
   font-weight: 600;
   line-height: 1.3;
 }
 
 .iluminacao {
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: var(--texto-xs);
   line-height: 1.35;
 }

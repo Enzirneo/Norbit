@@ -68,7 +68,7 @@ $eixo: 3.5rem;
 
 .dia-nome {
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: var(--texto-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -86,7 +86,7 @@ $eixo: 3.5rem;
   min-width: calc(var(--space-unit) * 6);
   height: calc(var(--space-unit) * 6);
   border-radius: var(--raio-pilula);
-  font-size: 1rem;
+  font-size: var(--texto-lg);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -106,7 +106,7 @@ $eixo: 3.5rem;
 .tira-rotulo {
   padding: calc(var(--space-unit) * 2);
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: var(--texto-xs);
   text-align: end;
 }
 
@@ -126,7 +126,7 @@ $eixo: 3.5rem;
   background: color-mix(in oklab, var(--c) 22%, var(--surface-sunken));
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--texto-sm);
   font-weight: 600;
   text-align: start;
   overflow: hidden;
@@ -164,7 +164,7 @@ $eixo: 3.5rem;
   transform: translateY(-50%);
   color: var(--text-muted);
   font-family: var(--fonte-mono);
-  font-size: 0.75rem;
+  font-size: var(--texto-xs);
   font-variant-numeric: tabular-nums;
 }
 
@@ -249,7 +249,7 @@ $eixo: 3.5rem;
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 18%, transparent);
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--texto-sm);
   text-align: start;
   overflow: hidden;
   cursor: pointer;
@@ -303,7 +303,7 @@ $eixo: 3.5rem;
 .faixa-hora {
   color: color-mix(in oklab, var(--c) 55%, var(--text-primary));
   font-family: var(--fonte-mono);
-  font-size: 0.75rem;
+  font-size: var(--texto-xs);
   font-variant-numeric: tabular-nums;
 }
 

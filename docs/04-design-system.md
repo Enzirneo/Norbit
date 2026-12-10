@@ -149,8 +149,8 @@ no mesmo PR (ver a especificação, seção 6.6).
 
 ## A guarda de estilo
 
-Um token só protege o que o usa. Cor literal (`#6d7cff`, `rgb(...)`, `hsl(...)`, `oklch(...)`) ou
-`border-radius` em medida fixa (`8px`, `0.5rem`) fora dos tokens deixa aquele pedaço de fora de qualquer
+Um token só protege o que o usa. Cor literal (`#6d7cff`, `rgb(...)`, `hsl(...)`, `oklch(...)`),
+`border-radius` ou `font-size` em medida fixa (`8px`, `0.5rem`) fora dos tokens deixa aquele pedaço de fora de qualquer
 tema e de qualquer escolha de cantos, e a quebra só aparece quando alguém troca o tema.
 
 - **Regras e testes:** `libs/design-tokens/src/lib/guarda-de-estilo.ts` (função pura, 34 testes).
@@ -158,6 +158,8 @@ tema e de qualquer escolha de cantos, e a quebra só aparece quando alguém troc
   job `lint` do CI e no pré-commit.
 - **Exceção justificada:** um comentário `estilo-literal: <motivo>` na linha, ou na de cima, libera **aquela
   linha**, e só ela. Hoje há uma: o `::backdrop` do diálogo, que não herda as variáveis CSS.
+- **Tamanho de fonte:** `font-size: 0.8125rem` (ou `13px`, ou `font: 600 13px ...`) reprova; o certo é um degrau
+  (`var(--texto-sm)`). `calc(var(--texto-sm) * 1.2)` passa.
 - **O que ela aceita:** `var(--...)`, `color-mix(...)`, `calc(var(--space-unit) * N)`, `50%` e `0`. Os
   raios em `calc(var(--space-unit) * N)` passam até serem migrados para `--raio-*`.
 - **Falso positivo conhecido:** uma referência de template do Angular com nome só de dígitos hexadecimais
@@ -222,11 +224,18 @@ nenhum componente decide isso sozinho, senão a opção vaza em algum lugar.
 
 ## Tipografia
 
-- **Interface:** Inter variable, ou Geist. Tabular numbers ligado nas horas e nos dias
-  do mês, para que os números não dancem ao mudar
-- **Acento:** uma display com personalidade apenas no logo, nos títulos grandes e nos
-  estados vazios — nunca em texto corrido
+- **Interface:** **Inter variable**, servida pelo próprio app (`apps/web/public/fonts`, só o subconjunto latino,
+  `font-display: swap`). Antes disto a fonte **nunca era carregada** e tudo caía na Segoe UI. Tabular numbers
+  ligado nas horas e nos dias do mês, para que os números não dancem ao mudar
+- **Display:** **Fraunces variable** (eixos `wght` e `opsz`), só no logo, nos títulos de página e nos estados
+  vazios — nunca em texto corrido. Escolhida entre Fraunces, Instrument Serif e Space Grotesk olhando as três
+  na tela: calorosa, legível também em tamanho médio
+- **Tokens**, em `libs/design-tokens/src/lib/tipografia.ts`: `--fonte-ui`, `--fonte-display` e a escala
+  `--texto-2xs` (0.6875rem), `xs` (0.75), `sm` (0.8125), `base` (0.875), `md` (0.9375), `lg` (1), `xl` (1.125),
+  `2xl` (1.25), `3xl` (1.5) e `4xl` (2.75, o título do período). Os nove primeiros são os tamanhos que o app já
+  usava, então migrar não mudou nenhum pixel
 - Escala em `rem`, respeitando o tamanho de fonte do sistema
+- `font-size` em medida fixa é barrado pela guarda de estilo (abaixo)
 
 ## Acessibilidade (não negociável)
 

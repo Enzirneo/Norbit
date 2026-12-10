@@ -4,7 +4,9 @@
 
 .titulo {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 600;
+  /* Display só em título: nunca em texto corrido. */
+  font-family: var(--fonte-display);
+  font-size: var(--texto-3xl);
+  font-weight: 500;
   letter-spacing: -0.015em;
 }

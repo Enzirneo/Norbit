@@ -1,5 +1,5 @@
 /**
- * A guarda de estilo: cor literal e raio em pixel fora dos tokens.
+ * A guarda de estilo: cor literal, raio em pixel e tamanho de fonte fora dos tokens.
  *
  * A camada de tokens só protege o que a usa. Basta uma tela escrever `#6d7cff`
  * ou `border-radius: 8px` para aquele pedaço ficar de fora de qualquer tema e de
@@ -14,7 +14,8 @@
  * revisão o lê): é o registro de por que ali o token não serve.
  */
 
-export type RegraDeEstilo = 'cor-literal' | 'raio-em-pixel';
+export type RegraDeEstilo =
+  'cor-literal' | 'raio-em-pixel' | 'tamanho-de-fonte-literal';
 
 export type Violacao = {
   readonly caminho: string;
@@ -42,6 +43,13 @@ const FUNCAO_DE_COR = /(?<![\w-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/;
 
 /** `border-radius` e os de um canto só (`border-top-left-radius`...). */
 const PROPRIEDADE_DE_RAIO = /\bborder(?:-[a-z]+){0,2}-radius\s*:/;
+
+/**
+ * `font-size` com medida, ou `font:` abreviado com tamanho. `calc(var(...) * 1.2)`
+ * passa: sem unidade absoluta, o tamanho continua vindo de um token.
+ */
+const TAMANHO_DE_FONTE =
+  /\bfont-size\s*:[^;}]*\d(?:px|rem|em)\b|\bfont\s*:[^;}]*\d(?:px|rem|em)\b/;
 
 /** Um número com unidade absoluta ou de fonte: 8px, 0.5rem. `50%` é relativo. */
 const MEDIDA_ABSOLUTA = /\d+(?:\.\d+)?(?:px|rem|em)\b/;
@@ -92,6 +100,8 @@ const MENSAGENS: Record<RegraDeEstilo, string> = {
     'Cor literal. Use um token (`var(--accent)`, `var(--text-primary)`...) ou `color-mix` sobre tokens.',
   'raio-em-pixel':
     'Raio em medida fixa. Use um token de forma (`var(--raio-p)`, `var(--raio-m)`, `var(--raio-pilula)`...).',
+  'tamanho-de-fonte-literal':
+    'Tamanho de fonte literal. Use um degrau da escala (`var(--texto-sm)`, `var(--texto-xl)`...).',
 };
 
 function regraViolada(texto: string): RegraDeEstilo | null {
@@ -101,6 +111,10 @@ function regraViolada(texto: string): RegraDeEstilo | null {
 
   if (PROPRIEDADE_DE_RAIO.test(texto) && MEDIDA_ABSOLUTA.test(texto)) {
     return 'raio-em-pixel';
+  }
+
+  if (TAMANHO_DE_FONTE.test(texto)) {
+    return 'tamanho-de-fonte-literal';
   }
 
   return null;

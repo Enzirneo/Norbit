@@ -38,7 +38,7 @@
   padding: calc(var(--space-unit) * 2) calc(var(--space-unit) * 3);
   border-radius: var(--raio-p);
   color: var(--text-secondary);
-  font-size: 0.9375rem;
+  font-size: var(--texto-md);
   text-decoration: none;
 
   &:hover {

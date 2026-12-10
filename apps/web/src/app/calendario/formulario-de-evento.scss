@@ -42,7 +42,7 @@
   display: flex;
   align-items: center;
   gap: calc(var(--space-unit) * 2);
-  font-size: 0.9375rem;
+  font-size: var(--texto-md);
   cursor: pointer;
 }
 
@@ -67,7 +67,7 @@
 .escopo-titulo {
   padding: 0 0 calc(var(--space-unit) * 2);
   color: var(--text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--texto-sm);
 }
 
 .dias-titulo {
@@ -84,7 +84,7 @@
   padding: calc(var(--space-unit) * 1.5) calc(var(--space-unit) * 2);
   border: 1px solid var(--border-default);
   border-radius: calc(var(--space-unit) * 2);
-  font-size: 0.8125rem;
+  font-size: var(--texto-sm);
   cursor: pointer;
 
   &:has(.dia-caixa:focus-visible) {
@@ -112,11 +112,11 @@
 .nota {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.8125rem;
+  font-size: var(--texto-sm);
   line-height: 1.5;
 
   code {
-    font-size: 0.75rem;
+    font-size: var(--texto-xs);
     word-break: break-all;
   }
 }

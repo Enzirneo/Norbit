@@ -18,12 +18,13 @@ import {
   primitives,
   tokensDeForma,
   toCssVariables,
+  tokensDeTipografia,
   type TemaSemantico,
 } from '../libs/design-tokens/src';
 
 const AVISO = [
   '/* ARQUIVO GERADO — NÃO EDITE À MÃO.',
-  '   Fonte: libs/design-tokens/src/lib/{primitives,semanticos,forma}.ts',
+  '   Fonte: libs/design-tokens/src/lib/{primitives,semanticos,forma,tipografia}.ts',
   '   Regerar: npm run tokens:build */',
 ].join('\n');
 
@@ -102,6 +103,8 @@ const camadaDeForma = [
   declaracoes(FORMA_DERIVADA),
 ].join('\n');
 
+const camadaDeTipografia = declaracoes(tokensDeTipografia());
+
 const css = [
   AVISO,
   '',
@@ -125,6 +128,12 @@ const css = [
   '   docs/superpowers/specs/2026-11-19-design-system-design.md, seção 4.1. */',
   ':root {',
   camadaDeForma,
+  '}',
+  '',
+  '/* Tipografia — a escala de tamanhos (`--texto-*`) e as duas famílias. Ver',
+  '   libs/design-tokens/src/lib/tipografia.ts. */',
+  ':root {',
+  camadaDeTipografia,
   '}',
   '',
 ].join('\n');

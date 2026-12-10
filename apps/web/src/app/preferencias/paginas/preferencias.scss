@@ -2,7 +2,7 @@
   display: flex;
   align-items: start;
   gap: calc(var(--space-unit) * 2);
-  font-size: 0.9375rem;
+  font-size: var(--texto-md);
   cursor: pointer;
 
   input {
